@@ -29,6 +29,8 @@ export const ProfileSchema = z.object({
     github_url: z.url(),
     behance_url: z.url(),
     phone_number: z.string(),
+    cv_preview: z.url(),
+    cv_document: z.url(),
   }),
 });
 

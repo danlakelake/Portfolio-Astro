@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'animate.css';
 
 /* Design Tokens */
 @theme {
@@ -38,12 +39,12 @@ body {
 .paper-texture {
   position: relative;
   background-image:
-    linear-gradient(
+    /* linear-gradient(
       to bottom,
       transparent 96%,
       rgba(151, 183, 204, 0.35) 95%,
       transparent 99%
-    ),
+    ), */
     linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)),
     url('../assets/background/crumpled-paper.avif');
   background-size:
@@ -56,7 +57,7 @@ body {
 
 /* Menu */
 .menu-links {
-  @apply transition-all duration-90 hover:text-primary hover:text-base;
+  @apply transition-all duration-90 hover:text-primary hover:text-base ease-in-out!;
 }
 
 .menu-icon {
@@ -131,16 +132,33 @@ body {
 }
 
 /* Projects */
+.projects-container {
+  overflow-x: clip;
+  clip-path: inset(-100px 0);
+}
+
+.projectsSwiper {
+  @apply overflow-visible!;
+}
+
 .project-slide {
-  @apply w-80! md:w-75! cursor-grab active:cursor-grabbing text-center;
+  @apply w-80! md:w-75! cursor-grab active:cursor-grabbing;
+}
+
+.swiper-wrapper .swiper-slide:nth-child(odd) {
+  @apply -rotate-2;
+}
+
+.swiper-wrapper .swiper-slide:nth-child(even) {
+  @apply rotate-2;
 }
 
 .project-img {
-  @apply relative overflow-hidden rounded-xl shadow-lg hover:scale-106 transition-all duration-150;
+  @apply relative h-74 w-69 overflow-hidden rounded-xl shadow-lg;
 }
 
 .project-overlay {
-  @apply absolute inset-0 flex items-center justify-center gap-6 bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100;
+  @apply absolute inset-0 flex items-center justify-center gap-6 bg-black/60 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100;
 }
 
 .slider-btn {
@@ -174,13 +192,14 @@ body {
 }
 
 .experience-toggle {
-  @apply mt-3 inline-flex justify-center items-start gap-0 font-semibold text-lg/5 text-primary cursor-pointer;
+  @apply mt-3 inline-flex items-center font-bold text-primary
+    cursor-pointer transition-all duration-100 ease-in-out;
 }
 
 .experience-text {
   @apply inline-flex items-center gap-1
-  transition-all duration-50
-  hover:text-2xl hover:underline;
+    hover:text-2xl hover:underline
+    transition-all duration-100 ease-in-out;
 }
 
 .experience-text.hidden {
@@ -188,7 +207,7 @@ body {
 }
 
 /* Footer */
-footer{
+footer {
   @apply pt-0 pb-5 md:pb-6 -rotate-1;
 }
 
@@ -199,10 +218,10 @@ footer{
   mask: var(--mask-zigzag-fit) center / 100% 14px no-repeat;
 }
 
-.footer-technologies{
-  @apply mt-6 md:mt-10 flex items-center justify-center gap-5
+.footer-technologies {
+  @apply mt-6 md:mt-10 flex items-center justify-center gap-5;
 }
 
-.tech-icons{
-  @apply transition-transform duration-200 hover:scale-150;
+.tech-icons {
+  @apply hover:scale-150 transition-transform duration-200;
 }

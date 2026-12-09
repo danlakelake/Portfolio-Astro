@@ -1,0 +1,105 @@
+---
+import type { Profile } from '../schemas/wordpress';
+import { Download, BriefcaseBusiness } from '@lucide/astro';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<!-- CV -->
+<section>
+  <h3 class="mb-5 text-2lg font-semibold text-subtitle">
+    CV Actualizado - 2026
+  </h3>
+
+  <!-- Vista previa -->
+  <div class="mt-2 mb-6 overflow-hidden rounded bg-stone-100 p-3">
+    <img
+      src={profile.acf.cv_preview}
+      alt="Vista previa del currículum"
+      class="w-full object-cover"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- Descarga -->
+  <div class="flex items-center">
+    <a
+      href={profile.acf.cv_document}
+      target="_blank"
+      rel="noopener noreferrer"
+      download
+      class="flex w-full items-center justify-center gap-3 rounded bg-primary px-3 py-3 text-center text-white shadow-md transition duration-200 hover:scale-105"
+    >
+      Vista Previa
+      <Download size={22} />
+    </a>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section
+  id="contacto"
+  class="mt-10 rounded-2xl border-2 border-gray-100 p-8"
+>
+  <!-- Título -->
+  <h3 class="mb-5 flex items-center gap-2 text-2lg font-semibold text-subtitle">
+    <BriefcaseBusiness size={24} />
+    Contacto
+  </h3>
+
+  <!-- WhatsApp y LinkedIn -->
+  <div class="flex flex-col items-start gap-4 py-3">
+    <!-- WhatsApp -->
+    <div class="flex items-center gap-3">
+      <span class="flex size-12 items-center justify-center rounded-full shadow-md transition-transform hover:scale-110">
+        <a
+          href={`https://wa.me/${profile.acf.phone_number.replace(/\D/g, '')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          class="text-green-500"
+        >
+          <Icon name="simple-icons:whatsapp" class="size-6" />
+        </a>
+      </span>
+
+      <a
+        href={`https://wa.me/${profile.acf.phone_number.replace(/\D/g, '')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-stone-500 transition-colors hover:text-primary"
+      >
+        (+52) 461-335-3002
+      </a>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="flex items-center gap-3">
+      <span class="flex size-12 items-center justify-center rounded-full shadow-md transition-transform hover:scale-110">
+        <a
+          href={profile.acf.linkedin_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="text-sky-600"
+        >
+          <Icon name="simple-icons:linkedin" class="size-6" />
+        </a>
+      </span>
+
+      <a
+        href={profile.acf.linkedin_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-stone-500 transition-colors hover:text-primary"
+      >
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>

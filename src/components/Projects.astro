@@ -12,15 +12,9 @@ const { projects } = Astro.props;
 
 <!-- Sección Proyectos -->
 <section id="projects">
-  <div
-    class="title-container flex w-full max-w-7xl items-center justify-between"
-  >
+  <div class="title-container flex w-full max-w-7xl items-center justify-between">
     <div class="title-divider"></div>
-    <h2
-      class="section-title -rotate-3"
-    >
-      Proyectos
-    </h2>
+    <h2 class="section-title -rotate-3">Proyectos</h2>
     <div class="title-divider"></div>
   </div>
   <!-- Carrusel de proyectos -->
@@ -35,22 +29,17 @@ const { projects } = Astro.props;
     </button>
 
     <!-- Contenedor Swiper -->
-    <div class="projectsSwiper swiper overflow-hidden px-8 py-0 md:py-8">
-      <!-- Wrapper -->
-      <div class="swiper-wrapper items-center">
-        {
-          projects.map((project, index) => (
-            <article
-              class:list={[
-                'swiper-slide project-slide',
-                index % 2 === 0 ? '-rotate-2' : 'rotate-2',
-              ]}
-            >
-              <div class="project-img group hover:scale-75">
+    <div class="projects-container">
+      <div class="projectsSwiper swiper px-8 py-0 md:py-12">
+        <!-- Wrapper -->
+        <div class="swiper-wrapper items-center">
+          {projects.map((project, index) => (
+            <article class="swiper-slide project-slide">
+              <div class="project-img group">
                 <img
                   src={project._embedded['wp:featuredmedia'][0].source_url}
                   alt={project._embedded['wp:featuredmedia'][0].alt_text}
-                  class="h-70 w-full object-cover"
+                  class="h-74 w-full object-cover object-center transition-transform duration-200 ease-in-out group-hover:scale-105"
                 />
 
                 <div class="project-overlay">
@@ -59,7 +48,6 @@ const { projects } = Astro.props;
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Visitar proyecto"
-                    class="text-white transition-transform duration-200 hover:scale-125"
                   >
                     <ArrowUpRight size={32} />
                   </a>
@@ -78,8 +66,8 @@ const { projects } = Astro.props;
                 </div>
               </div>
             </article>
-          ))
-        }
+          ))}
+        </div>
       </div>
     </div>
     <!-- Botón siguiente -->

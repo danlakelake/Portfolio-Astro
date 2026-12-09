@@ -1,14 +1,15 @@
 ---
-import type { Experience } from '../schemas/wordpress';
-import { formatDate, getExperienceDuration} from '../utils/dateUtils';
+import type { Experience, Profile } from '../schemas/wordpress';
+import { formatDate, getExperienceDuration } from '../utils/dateUtils';
 import { ChevronDown, ChevronUp } from '@lucide/astro';
-
+import CVContact from './CV-Contact.astro';
 
 interface Props {
   experiences: Experience[];
+  profile: Profile;
 }
 
-const { experiences } = Astro.props;
+const { experiences, profile } = Astro.props;
 
 const decodeHtml = (text: string) => {
   return text
@@ -20,7 +21,6 @@ const decodeHtml = (text: string) => {
     .replace(/&quot;/g, '"')
     .replace(/&#039;/g, "'");
 };
-
 ---
 
 <!-- Sección Experiencia -->
@@ -32,9 +32,9 @@ const decodeHtml = (text: string) => {
     <div class="title-divider title-divider-right"></div>
   </div>
   <!-- Contenedor de experiencias -->
-  <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
+  <div class="grid grid-cols-1 gap-5 col-span-12 md:grid-cols-12">
     <!-- Lista de experiencias -->
-    <div class="md:col-span-7">
+    <div class="col-span-12 md:col-span-7">
       <h3 class="mb-5 text-2lg font-semibold text-subtitle">
         Últimas 4 Experiencias Laborales
       </h3>
@@ -53,7 +53,7 @@ const decodeHtml = (text: string) => {
               {getExperienceDuration(
                 experience.acf.start_date,
                 experience.acf.end_date,
-                experience.acf.currently_working
+                experience.acf.currently_working,
               )}
               {') | '}
               <span class="font-semibold text-primary">
@@ -104,8 +104,10 @@ const decodeHtml = (text: string) => {
         ))}
       </div>
     </div>
-    <!-- CV y contacto -->
-    <div class="md:col-span-5"><!-- Lo trabajaremos después --></div>
+    <!-- CV y Contacto -->
+    <div class="col-span-12 md:col-span-5 px-0 md:px-10 py-5 md:py-0">
+      <CVContact profile={profile}/>
+    </div>
   </div>
 </section>
 
@@ -114,19 +116,19 @@ const decodeHtml = (text: string) => {
   const toggleButtons = document.querySelectorAll('.experience-toggle');
 
   toggleButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const textMore = button.querySelector('.text-more');
-    const textLess = button.querySelector('.text-less');
-    const article = button.closest('article');
-    const description = article?.querySelector('.experience-description');
+    button.addEventListener('click', () => {
+      const textMore = button.querySelector('.text-more');
+      const textLess = button.querySelector('.text-less');
+      const article = button.closest('article');
+      const description = article?.querySelector('.experience-description');
 
-    const isExpanded = description?.classList.toggle(
-      'experience-description-open',
-    );
+      const isExpanded = description?.classList.toggle(
+        'experience-description-open',
+      );
 
-    button.setAttribute('aria-expanded', String(isExpanded));
-    textMore?.classList.toggle('hidden', isExpanded);
-    textLess?.classList.toggle('hidden', !isExpanded);
+      button.setAttribute('aria-expanded', String(isExpanded));
+      textMore?.classList.toggle('hidden', isExpanded);
+      textLess?.classList.toggle('hidden', !isExpanded);
+    });
   });
-});
 </script>
