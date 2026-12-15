@@ -39,12 +39,6 @@ body {
 .paper-texture {
   position: relative;
   background-image:
-    /* linear-gradient(
-      to bottom,
-      transparent 96%,
-      rgba(151, 183, 204, 0.35) 95%,
-      transparent 99%
-    ), */
     linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)),
     url('../assets/background/crumpled-paper.avif');
   background-size:

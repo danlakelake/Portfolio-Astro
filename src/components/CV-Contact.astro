@@ -2,6 +2,7 @@
 import type { Profile } from '../schemas/wordpress';
 import { Download, BriefcaseBusiness } from '@lucide/astro';
 import { Icon } from 'astro-icon/components';
+import ContactForm from './Contact-Form.astro';
 
 interface Props {
   profile: Profile;
@@ -42,10 +43,7 @@ const { profile } = Astro.props;
 </section>
 
 <!-- Contacto -->
-<section
-  id="contacto"
-  class="mt-10 rounded-2xl border-2 border-gray-100 p-8"
->
+<section id="contacto" class="my-8 rounded-2xl border-2 border-gray-100 p-8">
   <!-- Título -->
   <h3 class="mb-5 flex items-center gap-2 text-2lg font-semibold text-subtitle">
     <BriefcaseBusiness size={24} />
@@ -103,3 +101,6 @@ const { profile } = Astro.props;
     </div>
   </div>
 </section>
+
+<!-- Formulario de Contacto -->
+<ContactForm />
