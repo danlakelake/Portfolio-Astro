@@ -136,7 +136,7 @@ body {
 }
 
 .project-slide {
-  @apply w-80! md:w-75! cursor-grab active:cursor-grabbing;
+  @apply w-full! md:w-76! cursor-grab active:cursor-grabbing;
 }
 
 .swiper-wrapper .swiper-slide:nth-child(odd) {
@@ -148,7 +148,7 @@ body {
 }
 
 .project-img {
-  @apply relative h-74 w-69 overflow-hidden rounded-xl shadow-lg;
+  @apply relative h-74 w-full md:w-74 overflow-hidden rounded-xl shadow-lg;
 }
 
 .project-overlay {

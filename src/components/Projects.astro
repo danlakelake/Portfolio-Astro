@@ -30,7 +30,7 @@ const { projects } = Astro.props;
 
     <!-- Contenedor Swiper -->
     <div class="projects-container">
-      <div class="projectsSwiper swiper px-8 py-0 md:py-12">
+      <div class="projectsSwiper swiper py-0 md:py-12">
         <!-- Wrapper -->
         <div class="swiper-wrapper items-center">
           {projects.map((project, index) => (
@@ -97,7 +97,16 @@ const { projects } = Astro.props;
 
     centeredSlides: true,
 
-    spaceBetween: 32,
+    breakpoints: {
+      0: {
+        slidesPerView: 1,
+      },
+      768: {
+        slidesPerView: 'auto',
+      },
+    },
+
+    spaceBetween: 52,
     speed: 500,
 
     autoplay: {
